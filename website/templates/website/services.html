@@ -1,0 +1,291 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f1e9">
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          theme = localStorage.getItem('atelier-construct-theme') === 'dark' ? 'dark' : 'light';
+        } catch {
+          // Keep the default light theme when storage is unavailable.
+        }
+        if (theme === 'dark') document.documentElement.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#171715' : '#f5f1e9';
+      })();
+    </script>
+    <meta name="description" content="Explore proposed construction service areas for ATELIER CONSTRUCT. All service information is subject to company verification.">
+    <title>Services | ATELIER CONSTRUCT</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/navigation.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="site-header__inner">
+        <a class="site-brand" href="{% url 'home' %}" aria-label="ATELIER CONSTRUCT home">ATELIER <span>CONSTRUCT</span></a>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+          </svg>
+        </button>
+
+        <button
+          class="site-header__menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
+          <ul class="primary-navigation__list">
+            <li><a class="primary-navigation__link" href="{% url 'about' %}">Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}">Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}" aria-current="page">Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+          </ul>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}">Enquire</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="services-hero" aria-labelledby="services-title">
+        <div class="container--wide services-hero__grid">
+          <div class="services-hero__copy">
+            <p class="section-kicker">ATELIER CONSTRUCT / Services</p>
+            <h1 id="services-title">Considered work.<br><em>Clearly delivered.</em></h1>
+            <p class="services-hero__lead">A considered framework for shaping a brief, coordinating decisions and carrying ideas into the built environment.</p>
+            <p class="services-verification-note">Service descriptions are illustrative for this fictional assessment company.</p>
+          </div>
+          <figure class="services-hero__figure">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+              alt="Illustrative architectural photograph of a contemporary residence."
+              fetchpriority="high"
+            >
+            <figcaption>Architectural concept imagery</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="services-overview section" aria-labelledby="services-overview-title">
+        <div class="container--wide">
+          <div class="section-heading services-overview__heading">
+            <div>
+              <p class="section-kicker">01 / Areas of work</p>
+              <h2 id="services-overview-title">A practical foundation for <em>good spaces.</em></h2>
+            </div>
+            <p class="section-heading__aside">Explore the concept service areas.</p>
+          </div>
+
+          <div class="services-cards">
+            <a class="services-card" href="#new-construction">
+              <span class="services-card__number">01</span>
+              <span class="services-card__image">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                  alt="Illustrative image of a contemporary residential building."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="services-card__title">New construction</span>
+              <span class="services-card__meta">Brief to build</span>
+              <span class="services-card__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a class="services-card" href="#renovation">
+              <span class="services-card__number">02</span>
+              <span class="services-card__image">
+                <img
+                  src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                  alt="Illustrative image of a refined, light-filled interior."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="services-card__title">Renovation &amp; adaptation</span>
+              <span class="services-card__meta">Renew and adapt</span>
+              <span class="services-card__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a class="services-card" href="#coordination">
+              <span class="services-card__number">03</span>
+              <span class="services-card__image">
+                <img
+                  src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                  alt="Illustrative image of a considered architectural facade."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="services-card__title">Project coordination</span>
+              <span class="services-card__meta">Plan and coordinate</span>
+              <span class="services-card__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+          <p class="services-image-disclaimer">Illustrative imagery for a fictional assessment company.</p>
+        </div>
+      </section>
+
+      <section class="service-details" aria-label="Concept service descriptions">
+        <article class="service-detail section" id="new-construction" aria-labelledby="new-construction-title">
+          <div class="container service-detail__grid">
+            <div class="service-detail__label">
+              <p class="eyebrow"><span>01</span> Building / concept</p>
+              <span class="service-detail__rule" aria-hidden="true"></span>
+            </div>
+            <div class="service-detail__content">
+              <p class="section-kicker">New construction</p>
+              <h2 id="new-construction-title">From a clear brief to a <em>considered build.</em></h2>
+              <div class="service-detail__body">
+                <p>New buildings begin with a clear brief, a close reading of the site and a shared understanding of the desired outcome.</p>
+                <p>Planning, coordination and construction decisions are considered together so the agreed design intent can carry through the work.</p>
+              </div>
+              <p class="service-detail__notice">Scope follows the brief, site conditions and agreed responsibilities.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-detail service-detail--paper section" id="renovation" aria-labelledby="renovation-title">
+          <div class="container service-detail__grid">
+            <div class="service-detail__label">
+              <p class="eyebrow"><span>02</span> Adaptation / concept</p>
+              <span class="service-detail__rule" aria-hidden="true"></span>
+            </div>
+            <div class="service-detail__content">
+              <p class="section-kicker">Renovation &amp; adaptation</p>
+              <h2 id="renovation-title">Working with what is <em>already there.</em></h2>
+              <div class="service-detail__body">
+                <p>Adaptation starts by understanding what already works and what a space needs to do next.</p>
+                <p>Layout, material and finish decisions can be considered in relation to existing conditions, with specialist input brought in where a project requires it.</p>
+              </div>
+              <p class="service-detail__notice">Existing conditions shape the options for adaptation.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-detail section" id="coordination" aria-labelledby="coordination-title">
+          <div class="container service-detail__grid">
+            <div class="service-detail__label">
+              <p class="eyebrow"><span>03</span> Coordination / concept</p>
+              <span class="service-detail__rule" aria-hidden="true"></span>
+            </div>
+            <div class="service-detail__content">
+              <p class="section-kicker">Project coordination</p>
+              <h2 id="coordination-title">Keep the decisions <em>in conversation.</em></h2>
+              <div class="service-detail__body">
+                <p>Good coordination keeps decisions, project information and the sequence of work visible to the people involved.</p>
+                <p>Roles and responsibilities are shaped around each brief so design decisions, practical requirements and construction stages stay connected.</p>
+              </div>
+              <p class="service-detail__notice">Roles and responsibilities are defined around each project team.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="services-coordination section" aria-labelledby="coordination-flow-title">
+        <div class="container services-coordination__layout">
+          <div class="services-coordination__intro">
+            <p class="section-kicker">04 / Across the project</p>
+            <h2 id="coordination-flow-title">One connected view of <em>the work.</em></h2>
+            <p class="services-verification-note">A considered project framework, shown here as an illustrative assessment concept.</p>
+          </div>
+          <ol class="services-flow">
+            <li>
+              <span>01</span>
+              <div>
+                <h3>Define the brief</h3>
+                <p>Clarify the intended outcome, known constraints, and the decisions that still need to be made.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>Agree the scope</h3>
+                <p>Set out the proposed work, responsibilities, and project information needed to proceed.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>Coordinate the work</h3>
+                <p>Keep decisions, communication, and construction stages aligned to the agreed scope.</p>
+              </div>
+            </li>
+            <li>
+              <span>04</span>
+              <div>
+                <h3>Review completion</h3>
+                <p>Confirm the agreed close-out and handover steps with the people responsible for the work.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="services-cta" aria-labelledby="services-cta-title">
+        <div class="container services-cta__inner">
+          <p class="eyebrow"><span>05</span> Begin with your brief</p>
+          <div class="services-cta__content">
+            <h2 id="services-cta-title">Planning something <em>considered?</em></h2>
+            <p>Share your project outline and request a conversation about the next step.</p>
+            <a class="button button--primary" href="{% url 'request_quote' %}">Request a quote <span aria-hidden="true">&#8599;</span></a>
+            <p class="services-cta__note">Assessment site. Submissions are stored for review. Use sample details only.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container--wide">
+        <div class="site-footer__main">
+          <div class="site-footer__brand-block">
+            <a class="site-footer__brand" href="{% url 'home' %}">ATELIER CONSTRUCT</a>
+            <p class="site-footer__statement">Architecture, made tangible.</p>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Explore</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'about' %}">About</a></li>
+              <li><a href="{% url 'services' %}" aria-current="page">Services</a></li>
+              <li><a href="{% url 'projects' %}">Projects</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Enquiries</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+              <li><a href="{% url 'request_quote' %}">Request a quote</a></li>
+            </ul>
+            <a class="footer-back-to-top" href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; <span id="current-year">2026</span> ATELIER CONSTRUCT</p>
+          <p>Fictional assessment company · service descriptions and imagery are illustrative.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="{% static 'js/enquiry-modal.js' %}" defer></script>
+  </body>
+</html>

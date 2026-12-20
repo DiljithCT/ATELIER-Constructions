@@ -1,0 +1,118 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f1e9">
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          theme = localStorage.getItem('atelier-construct-theme') === 'dark' ? 'dark' : 'light';
+        } catch {
+          // Keep the default light theme when storage is unavailable.
+        }
+        if (theme === 'dark') document.documentElement.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#171715' : '#f5f1e9';
+      })();
+    </script>
+    <meta name="description" content="{{ project.description|truncatewords:25 }}">
+    <title>{{ project.title }} | ATELIER CONSTRUCT</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/navigation.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="site-header__inner">
+        <a class="site-brand" href="{% url 'home' %}" aria-label="ATELIER CONSTRUCT home">ATELIER <span>CONSTRUCT</span></a>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+          </svg>
+        </button>
+
+        <button
+          class="site-header__menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
+          <ul class="primary-navigation__list">
+            <li><a class="primary-navigation__link" href="{% url 'about' %}">Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}" aria-current="location">Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}">Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+          </ul>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}">Enquire</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="project-detail-hero">
+        <div class="container--wide">
+          <a href="{% url 'projects' %}">All projects</a>
+          <div class="project-detail-hero__heading"><h1>{{ project.title }}</h1><p>{{ project.category }}</p></div>
+          {% if project.display_image %}<figure class="project-detail-hero__figure"><img src="{{ project.display_image }}" alt="{{ project.image_alt }}"></figure>{% endif %}
+          {% if project.is_concept %}<p class="project-detail-disclaimer">Fictional concept study. The description and imagery do not represent completed company work.</p>{% endif %}
+        </div>
+      </section>
+      <section class="project-overview section"><div class="container"><h2>Project overview</h2>{{ project.description|linebreaks }}
+        {% if project.location %}<p>Location &mdash; {{ project.location }}</p>{% endif %}
+        {% if project.scope %}<p>Scope &mdash; {{ project.scope }}</p>{% endif %}
+        <a class="button button--primary" href="{% url 'request_quote' %}">Request a quote</a>
+      </div></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container--wide">
+        <div class="site-footer__main">
+          <div class="site-footer__brand-block">
+            <a class="site-footer__brand" href="{% url 'home' %}">ATELIER CONSTRUCT</a>
+            <p class="site-footer__statement">Architecture, made tangible.</p>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Explore</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'about' %}">About</a></li>
+              <li><a href="{% url 'services' %}">Services</a></li>
+              <li><a href="{% url 'projects' %}">Projects</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Enquiries</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+              <li><a href="{% url 'request_quote' %}">Request a quote</a></li>
+            </ul>
+            <a class="footer-back-to-top" href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; <span id="current-year">2026</span> ATELIER CONSTRUCT</p>
+          <p>Fictional assessment company · concept imagery and project studies are illustrative.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="{% static 'js/enquiry-modal.js' %}" defer></script>
+  </body>
+</html>
