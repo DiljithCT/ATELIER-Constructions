@@ -37,6 +37,17 @@ SQLite makes local setup independent of a database server. The earlier MySQL con
 
 Secrets are loaded from ignored .env. A fresh checkout requires its own secret key and admin account. The existing local admin credentials are not distributed in documentation.
 
+## Render command reference
+
+For a Render web service, use the following build and start commands after production database and static-file settings are configured:
+
+```text
+Build: pip install -r requirements.txt && python manage.py collectstatic --noinput
+Start: gunicorn config.wsgi:application
+```
+
+These commands do not configure PostgreSQL or WhiteNoise by themselves. The current settings still use SQLite and do not enable WhiteNoise middleware, so finish that configuration before treating the service as production-ready.
+
 ## Ponytail review
 
 The installed Ponytail skill guided review of complexity and reuse. The implementation uses Django's existing forms, ORM, admin and test runner. No separate API framework was introduced.
