@@ -4,6 +4,20 @@ ATELIER CONSTRUCT is a Django construction company website with an Architectural
 
 Concept projects and sample enquiries are fictional assessment data. Do not present them as verified company work.
 
+## Visual preview
+
+Selected above-the-fold captures from the completed website:
+
+| Desktop home | Mobile home |
+| --- | --- |
+| ![ATELIER CONSTRUCT desktop home](docs/screenshots/readme-desktop.png) | ![ATELIER CONSTRUCT mobile home](docs/screenshots/readme-mobile.png) |
+
+### Admin dashboard
+
+![ATELIER CONSTRUCT admin dashboard](docs/screenshots/readme-admin.png)
+
+See the [complete screenshot gallery](docs/screenshots/README.md) for desktop, tablet, and mobile captures of every page type.
+
 ## Technology
 
 - Python and Django
