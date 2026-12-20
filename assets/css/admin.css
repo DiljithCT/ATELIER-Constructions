@@ -10,8 +10,9 @@
   --atelier-white: #fffdf8;
 }
 
+html { color-scheme: light; }
 body, input, textarea, select, button { font-family: Manrope, Arial, sans-serif; }
-body { background: #f4f5fa; color: #20253a; }
+body, #container, #main { background: #f4f5fa !important; color: #20253a; }
 #header { min-height: 6rem; margin-left: 248px; padding: 0 3.5rem; background: #fff; color: #20253a; box-shadow: 0 1px 0 #e4e6ee; }
 #branding h1, #branding h1 a { margin: 0; color: var(--atelier-ivory); font-family: 'Instrument Serif', Georgia, serif; font-size: 2rem; font-weight: 400; }
 .admin-brand { color: var(--atelier-ivory); font-family: 'Instrument Serif', Georgia, serif; font-size: 2rem; text-decoration: none; }
@@ -21,11 +22,16 @@ body { background: #f4f5fa; color: #20253a; }
 #user-tools a { color: #20253a; }
 #nav-sidebar { position: fixed; z-index: 10; top: 0; bottom: 0; left: 0; width: 248px; margin: 0; padding: 0; background: #353742; border: 0; }
 #nav-sidebar > .toggle-nav-sidebar { display: none; }
-#content { max-width: none; min-height: calc(100vh - 6rem); margin-left: 248px; padding: 0 3.5rem 4rem; }
-.breadcrumbs { margin-left: 248px; padding: .85rem 3.5rem; background: #fff; color: #727991; }
+#content { max-width: none; min-height: calc(100vh - 6rem); margin-left: 0; padding: 0 3.5rem 4rem; }
+.breadcrumbs { margin-left: 0; padding: .85rem 3.5rem; background: #fff; color: #727991; }
 .breadcrumbs a { color: #fffdf8; }
 h1, h2, h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
 .module, .inline-group, .submit-row, #changelist, .selector, .form-row { border-color: var(--atelier-rule); box-shadow: none; }
+.module, .inline-group, #changelist, .selector, .form-row, .paginator { background: #fff !important; color: #20253a !important; }
+.results, .results table, #changelist-form, #changelist-filter { background: #fff !important; color: #20253a !important; }
+.results th, .results td { border-color: #e4e6ee !important; color: #20253a !important; }
+.results tr:nth-child(even), .results tr:hover { background: #fafbfe !important; }
+.object-tools a, .addlink { border-radius: 1.5rem; }
 .module h2, .module caption, .inline-group h2 { background: var(--atelier-charcoal); color: var(--atelier-ivory); }
 table thead th { background: var(--atelier-paper); color: var(--atelier-charcoal); }
 tr:hover, tr:nth-child(even) { background: rgba(238, 232, 220, .55); }
