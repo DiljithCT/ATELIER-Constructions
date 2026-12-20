@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Sample Residential Client",
+    "email": "residential@example.com",
+    "phone": "+91 90000 10001",
+    "project_type": "residential",
+    "project_location": "Sample City",
+    "estimated_budget": "25-50-lakh",
+    "expected_start_date": "2027-04-15",
+    "project_description": "Demonstration quote request only. A new residential project with an emphasis on practical planning, material choices, and a clear construction brief."
+  },
+  {
+    "name": "Sample Commercial Client",
+    "email": "commercial@example.com",
+    "phone": "+91 90000 10002",
+    "project_type": "commercial",
+    "project_location": "Sample Business District",
+    "estimated_budget": "50-lakh-1-crore",
+    "expected_start_date": "2027-06-01",
+    "project_description": "Demonstration quote request only. A small commercial fit-out requiring early coordination, a considered scope, and an indicative programme."
+  },
+  {
+    "name": "Sample Renovation Client",
+    "email": "quote-renovation@example.com",
+    "phone": "+91 90000 10003",
+    "project_type": "renovation",
+    "project_location": "Sample Residential Area",
+    "estimated_budget": "",
+    "expected_start_date": null,
+    "project_description": "Demonstration quote request only. An existing home renovation where the scope and budget are still being explored."
+  }
+]
