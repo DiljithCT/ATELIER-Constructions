@@ -393,6 +393,15 @@
 .enquiry-modal .form-field input:focus,
 .enquiry-modal .form-field select:focus,
 .enquiry-modal .form-field textarea:focus { border-color: #9b753c; background: #fffdf8; color: #262622; box-shadow: 0 0 0 2px rgb(155 117 60 / 18%); }
+:root[data-theme='dark'] .enquiry-modal { border-color: #b69a76; background: #171715; color: #f5f1e9; color-scheme: dark; }
+:root[data-theme='dark'] .enquiry-modal .form-field input,
+:root[data-theme='dark'] .enquiry-modal .form-field select,
+:root[data-theme='dark'] .enquiry-modal .form-field textarea { border-color: #625b50; background: #22221f; color: #f5f1e9; color-scheme: dark; }
+:root[data-theme='dark'] .enquiry-modal .form-field input::placeholder,
+:root[data-theme='dark'] .enquiry-modal .form-field textarea::placeholder { color: #b8b2a7; }
+:root[data-theme='dark'] .enquiry-modal .form-field input:focus,
+:root[data-theme='dark'] .enquiry-modal .form-field select:focus,
+:root[data-theme='dark'] .enquiry-modal .form-field textarea:focus { border-color: #b69a76; background: #22221f; color: #f5f1e9; box-shadow: 0 0 0 2px rgb(182 154 118 / 24%); }
 .enquiry-modal::backdrop { background: rgb(0 0 0 / 65%); }
 .enquiry-modal h2 { margin-bottom: 1.5rem; padding-right: 2rem; }
 .enquiry-close { position: absolute; top: .5rem; right: .5rem; width: 44px; height: 44px; font-size: 2rem; background: transparent; border: 0; cursor: pointer; }
