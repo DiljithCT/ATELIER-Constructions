@@ -1,3 +1,11 @@
+# ATELIER CONSTRUCT runtime dependencies
 Django==6.1.4
 python-dotenv==1.2.4
 Pillow==13.0.0
+
+# Deployment server and static files
+gunicorn==27.0.1
+whitenoise==6.12.0
+
+# PostgreSQL database driver
+psycopg[binary]==3.3.10
