@@ -127,6 +127,7 @@
 }
 
 .site-brand {
+  order: 1;
   flex: 0 0 auto;
   color: var(--color-charcoal);
   font-family: var(--font-heading);
@@ -136,6 +137,7 @@
 }
 
 .primary-navigation {
+  order: 2;
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2.5vw, 2.5rem);
@@ -165,13 +167,25 @@
   color: var(--color-bronze-hover);
 }
 
+.primary-navigation__link[aria-current='page'] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-bronze);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+
 .primary-navigation__cta {
   min-height: 2.75rem;
   padding: 0.625rem 1rem;
 }
 
 .site-header__menu-toggle {
+  order: 3;
   display: none;
+}
+
+.site-header__inner > .theme-toggle {
+  order: 4;
 }
 
 .site-footer {
@@ -299,7 +313,7 @@
   }
 
   .site-header__menu-toggle {
-    margin-left: var(--space-2);
+    margin-left: 0;
   }
 
   .site-header__menu-toggle {

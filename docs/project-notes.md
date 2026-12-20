@@ -2,7 +2,7 @@
 
 ## Current stack
 
-Django handles routing, HTML templates, validation, database access and administration. SQLite provides local storage in db.sqlite3. HTML, shared CSS and vanilla JavaScript provide the interface. PostgreSQL is planned for deployment.
+Django handles routing, HTML templates, validation, database access and administration. SQLite provides local storage in db.sqlite3 when DATABASE_URL is not set. PostgreSQL is used when DATABASE_URL points to a PostgreSQL database. HTML, shared CSS and vanilla JavaScript provide the interface.
 
 Runtime dependencies are pinned in requirements.txt. Pillow supports project image fields and python-dotenv loads local configuration. Playwright is an optional verification dependency.
 
@@ -33,20 +33,20 @@ Project records contain title, category, optional location, description, optiona
 
 Django ModelForms keep validation aligned with model fields. Built-in administration provides editing and review without a separate management frontend. Submission fields are read only in admin except the reviewed flag. Shared submission handling avoids duplicating the save and redirect flow.
 
-SQLite makes local setup independent of a database server. The earlier MySQL configuration was removed. Existing MySQL records were left untouched and were not imported. A future PostgreSQL deployment requires its driver, environment-based connection settings, migrations and database-specific verification.
+SQLite makes local setup independent of a database server. Set DATABASE_URL to a PostgreSQL connection string for Neon or another PostgreSQL host. The earlier MySQL configuration was removed. Existing MySQL records were left untouched and were not imported. Apply migrations after configuring a PostgreSQL connection and verify database-specific behavior before deployment.
 
 Secrets are loaded from ignored .env. A fresh checkout requires its own secret key and admin account. The existing local admin credentials are not distributed in documentation.
 
-## Render command reference
+## Render commands
 
-For a Render web service, use the following build and start commands after production database and static-file settings are configured:
+For a Render web service, use the following build and start commands:
 
 ```text
 Build: pip install -r requirements.txt && python manage.py collectstatic --noinput
-Start: gunicorn config.wsgi:application
+Start: python manage.py migrate --noinput && python manage.py seed_projects && python manage.py ensure_admin && gunicorn config.wsgi:application
 ```
 
-These commands do not configure PostgreSQL or WhiteNoise by themselves. The current settings still use SQLite and do not enable WhiteNoise middleware, so finish that configuration before treating the service as production-ready.
+WhiteNoise serves the collected static assets. Set `DATABASE_URL`, `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `ADMIN_USERNAME`, and `ADMIN_INITIAL_PASSWORD` in Render's environment settings. The start command applies migrations, adds missing illustrative projects, and creates the initial superuser when absent. It never resets an existing admin password. `ADMIN_EMAIL` is optional.
 
 ## Ponytail review
 

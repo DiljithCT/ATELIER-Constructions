@@ -57,31 +57,17 @@
 
         <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
           <ul class="primary-navigation__list">
-            <li><a class="primary-navigation__link" href="{% url 'about' %}">Studio</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'projects' %}">Projects</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'services' %}">Services</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}" {% if request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'published_project' %}aria-current="page"{% endif %}>Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}" {% if request.resolver_match.url_name == 'services' %}aria-current="page"{% endif %}>Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'request_quote' %}" {% if request.resolver_match.url_name == 'request_quote' %}aria-current="page"{% endif %}>Approach</a></li>
           </ul>
-          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}" aria-current="page">Enquire</a>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'contact' %}">Enquire</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content">
-      <section class="quote-intro section" aria-labelledby="quote-title">
-        <div class="container--wide quote-intro__grid">
-          <div class="quote-intro__label">
-            <p class="section-kicker">ATELIER CONSTRUCT / Enquiries</p>
-            <p class="eyebrow"><span>01</span> Request a quote</p>
-          </div>
-          <div class="quote-intro__copy">
-            <h1 id="quote-title">Begin with the <em>brief.</em></h1>
-            <p>Share the project basics that are already clear to you. Project type, location, timing, and a short description help frame a quote request for a future conversation.</p>
-            <p class="quote-intro__notice">Assessment site. Submissions are stored for review. Use sample details only.</p>
-          </div>
-        </div>
-      </section>
-
       <section class="quote-main" aria-label="Quote request form and preparation notes">
         <div class="container quote-main__grid">
           <aside class="quote-guide" aria-labelledby="quote-guide-title">
@@ -135,7 +121,7 @@
 
                   <div class="form-field">
                     <label for="quote-phone">Phone number <span aria-hidden="true">*</span></label>
-                    <input id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" title="Enter at least seven digits, with an optional leading +." required aria-describedby="quote-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" data-required-error="Please enter your phone number." data-pattern-error="Enter at least seven digits, with an optional leading +." value="{{ form.phone.value|default_if_none:'' }}">
+                    <input id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" pattern="(?=(?:\D*\d){7})\+?[0-9 ().-]+" title="Enter at least seven digits, with an optional leading +." required aria-describedby="quote-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" data-required-error="Please enter your phone number." data-pattern-error="Enter at least seven digits, with an optional leading +." value="{{ form.phone.value|default_if_none:'' }}">
                     <p class="form-field__error" id="quote-phone-error" aria-live="polite">{{ form.phone.errors|join:" " }}</p>
                   </div>
                 </div>
@@ -197,6 +183,20 @@
                 <p class="quote-form__status" id="quote-form-status" role="status" aria-live="polite"></p>
               </div>
             </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-intro section" aria-labelledby="quote-title">
+        <div class="container--wide quote-intro__grid">
+          <div class="quote-intro__label">
+            <p class="section-kicker">ATELIER CONSTRUCT / Enquiries</p>
+            <p class="eyebrow"><span>03</span> Request a quote</p>
+          </div>
+          <div class="quote-intro__copy">
+            <h1 id="quote-title">Begin with the <em>brief.</em></h1>
+            <p>Share the project basics that are already clear to you. Project type, location, timing, and a short description help frame a quote request for a future conversation.</p>
+            <p class="quote-intro__notice">Assessment site. Submissions are stored for review. Use sample details only.</p>
           </div>
         </div>
       </section>

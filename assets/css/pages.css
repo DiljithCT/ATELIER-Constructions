@@ -3171,9 +3171,9 @@
 
 .quote-main__grid {
   display: grid;
-  grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: clamp(3rem, 7vw, 7rem);
 }
 
 .quote-guide {
@@ -3255,6 +3255,11 @@
   color: var(--color-muted);
   font-size: 0.9375rem;
   line-height: 1.65;
+}
+
+.quote-form-panel {
+  width: min(100%, 62rem);
+  margin-inline: auto;
 }
 
 .quote-form {
@@ -3361,7 +3366,7 @@
   }
 
   .quote-main__grid {
-    grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 1.25fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-8);
   }
 }

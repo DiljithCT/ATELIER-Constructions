@@ -27,6 +27,21 @@
         return field.dataset.patternError || field.title || 'Enter a valid phone number.';
       }
 
+      if (field.validity.tooShort) {
+        return field.dataset.minlengthError || `Enter at least ${field.minLength} characters.`;
+      }
+
+      if (field.validity.badInput) {
+        return field.dataset.typeError || 'Enter a valid value.';
+      }
+
+      if (field.type === 'date' && value) {
+        const today = new Date();
+        const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+          .toISOString().slice(0, 10);
+        if (value < localToday) return 'Choose today or a future date.';
+      }
+
       return '';
     };
 

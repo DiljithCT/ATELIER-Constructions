@@ -57,12 +57,12 @@
 
         <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
           <ul class="primary-navigation__list">
-            <li><a class="primary-navigation__link" href="{% url 'about' %}">Studio</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'projects' %}">Projects</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'services' %}">Services</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}" {% if request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'published_project' %}aria-current="page"{% endif %}>Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}" {% if request.resolver_match.url_name == 'services' %}aria-current="page"{% endif %}>Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'request_quote' %}" {% if request.resolver_match.url_name == 'request_quote' %}aria-current="page"{% endif %}>Approach</a></li>
           </ul>
-          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}">Enquire</a>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'contact' %}">Enquire</a>
         </nav>
       </div>
     </header>
@@ -141,7 +141,7 @@
 
                 <div class="form-field">
                   <label for="contact-phone">Phone number <span class="form-field__optional">Optional</span></label>
-                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" title="Enter at least seven digits, with an optional leading +." aria-describedby="contact-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" value="{{ form.phone.value|default_if_none:'' }}">
+                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" pattern="(?=(?:\D*\d){7})\+?[0-9 ().-]+" title="Enter at least seven digits, with an optional leading +." data-pattern-error="Enter at least seven digits, with an optional leading +." aria-describedby="contact-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" value="{{ form.phone.value|default_if_none:'' }}">
                   <p class="form-field__error" id="contact-phone-error" aria-live="polite">{{ form.phone.errors|join:" " }}</p>
                 </div>
 

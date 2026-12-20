@@ -1,12 +1,11 @@
 from django.contrib import admin
+from django.contrib.auth.admin import GroupAdmin, UserAdmin
+from django.contrib.auth.models import Group, User
 
+from .admin_site import admin_site
 from .models import ContactEnquiry, Project, QuoteRequest
 
-admin.site.site_header = 'Atelier Construct'
-admin.site.site_title = 'Atelier Construct administration'
 
-
-@admin.register(ContactEnquiry, QuoteRequest)
 class SubmissionAdmin(admin.ModelAdmin):
     list_display = ('name', 'email', 'phone', 'created_at', 'reviewed')
     list_filter = ('reviewed', 'created_at')
@@ -20,8 +19,14 @@ class SubmissionAdmin(admin.ModelAdmin):
                 if field.name not in ('id', 'reviewed')]
 
 
-@admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ('title', 'category', 'location', 'published')
     list_filter = ('published', 'category')
     search_fields = ('title', 'location')
+
+
+admin_site.register(ContactEnquiry, SubmissionAdmin)
+admin_site.register(QuoteRequest, SubmissionAdmin)
+admin_site.register(Project, ProjectAdmin)
+admin_site.register(User, UserAdmin)
+admin_site.register(Group, GroupAdmin)

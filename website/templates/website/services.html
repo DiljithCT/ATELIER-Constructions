@@ -56,12 +56,12 @@
 
         <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
           <ul class="primary-navigation__list">
-            <li><a class="primary-navigation__link" href="{% url 'about' %}">Studio</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'projects' %}">Projects</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'services' %}" aria-current="page">Services</a></li>
-            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}" {% if request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'published_project' %}aria-current="page"{% endif %}>Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}" {% if request.resolver_match.url_name == 'services' %}aria-current="page"{% endif %}>Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'request_quote' %}" {% if request.resolver_match.url_name == 'request_quote' %}aria-current="page"{% endif %}>Approach</a></li>
           </ul>
-          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}">Enquire</a>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'contact' %}">Enquire</a>
         </nav>
       </div>
     </header>

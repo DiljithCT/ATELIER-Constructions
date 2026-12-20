@@ -4,13 +4,25 @@ from django.utils import timezone
 from .models import ContactEnquiry, QuoteRequest
 
 
-class ContactForm(forms.ModelForm):
+class CleanSubmissionFormMixin:
+    """Normalize text input before Django's field and model validation runs."""
+
+    def clean(self):
+        cleaned = super().clean()
+        for field_name in self.fields:
+            value = cleaned.get(field_name)
+            if isinstance(value, str):
+                cleaned[field_name] = value.strip()
+        return cleaned
+
+
+class ContactForm(CleanSubmissionFormMixin, forms.ModelForm):
     class Meta:
         model = ContactEnquiry
         fields = ('name', 'email', 'phone', 'subject', 'message')
 
 
-class QuoteForm(forms.ModelForm):
+class QuoteForm(CleanSubmissionFormMixin, forms.ModelForm):
     class Meta:
         model = QuoteRequest
         fields = ('name', 'email', 'phone', 'project_type', 'project_location',
