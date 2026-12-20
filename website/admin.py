@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.contrib.auth.admin import GroupAdmin, UserAdmin
+from django.contrib.auth.models import Group, User
 
 from .admin_site import admin_site
 from .models import ContactEnquiry, Project, QuoteRequest
@@ -26,3 +28,5 @@ class ProjectAdmin(admin.ModelAdmin):
 admin_site.register(ContactEnquiry, SubmissionAdmin)
 admin_site.register(QuoteRequest, SubmissionAdmin)
 admin_site.register(Project, ProjectAdmin)
+admin_site.register(User, UserAdmin)
+admin_site.register(Group, GroupAdmin)

@@ -13,4 +13,18 @@
   <a href="{% url 'admin:index' %}" class="admin-brand">ATELIER <span>CONSTRUCT</span></a>
 {% endblock %}
 
+{% block nav-sidebar %}
+  <div class="atelier-sidebar">
+    <a class="atelier-sidebar__brand" href="{% url 'admin:index' %}">Admin</a>
+    <p class="atelier-sidebar__label">ATELIER CONSTRUCT</p>
+    <nav class="atelier-sidebar__nav" aria-label="Admin sections">
+      <a href="{% url 'admin:index' %}" class="{% if request.path == '/admin/' %}is-active{% endif %}"><span aria-hidden="true">⌂</span> Dashboard</a>
+      <a href="{% url 'admin:website_project_changelist' %}" class="{% if '/project' in request.path %}is-active{% endif %}"><span aria-hidden="true">▦</span> Projects</a>
+      <a href="{% url 'admin:website_contactenquiry_changelist' %}" class="{% if '/contactenquiry' in request.path %}is-active{% endif %}"><span aria-hidden="true">✦</span> Contact enquiries</a>
+      <a href="{% url 'admin:website_quoterequest_changelist' %}" class="{% if '/quoterequest' in request.path %}is-active{% endif %}"><span aria-hidden="true">↗</span> Quote requests</a>
+      <a href="{% url 'admin:auth_user_changelist' %}" class="{% if '/auth/user' in request.path %}is-active{% endif %}"><span aria-hidden="true">♙</span> Users</a>
+    </nav>
+  </div>
+{% endblock %}
+
 {% block nav-global %}{% endblock %}

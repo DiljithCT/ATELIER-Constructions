@@ -3,10 +3,14 @@
 
 {% block content %}
 <div class="atelier-dashboard">
+  <div class="atelier-dashboard__topbar">
+    <div class="atelier-dashboard__greeting">Hello, {{ user.get_short_name|default:user.username }} <span aria-hidden="true">👋</span></div>
+    <label class="atelier-search"><span class="visually-hidden">Search admin</span><input type="search" placeholder="Search"></label>
+    <div class="atelier-avatar" aria-hidden="true">{{ user.username|first|upper }}</div>
+  </div>
   <div class="atelier-dashboard__intro">
     <div>
       <p class="atelier-kicker">ATELIER CONSTRUCT / Studio</p>
-      <h1>Good to see you, {{ user.get_short_name|default:user.username }}.</h1>
       <p>Review the latest website activity and keep the project portfolio current.</p>
     </div>
     <a class="atelier-button" href="{% url 'admin:website_project_add' %}">Add project <span aria-hidden="true">↗</span></a>
