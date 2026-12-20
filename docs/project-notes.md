@@ -37,6 +37,17 @@ SQLite makes local setup independent of a database server. Set DATABASE_URL to a
 
 Secrets are loaded from ignored .env. A fresh checkout requires its own secret key and admin account. The existing local admin credentials are not distributed in documentation.
 
+## Render commands
+
+For a Render web service, use the following build and start commands:
+
+```text
+Build: pip install -r requirements.txt && python manage.py collectstatic --noinput
+Start: gunicorn config.wsgi:application
+```
+
+WhiteNoise serves the collected static assets. Set `DATABASE_URL`, `SECRET_KEY`, `DEBUG=False` and `ALLOWED_HOSTS` in Render's environment settings. The deployment release must apply migrations before the app uses the database.
+
 ## Ponytail review
 
 The installed Ponytail skill guided review of complexity and reuse. The implementation uses Django's existing forms, ORM, admin and test runner. No separate API framework was introduced.
