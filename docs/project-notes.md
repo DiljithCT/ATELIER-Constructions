@@ -43,7 +43,7 @@ For a Render web service, use the following build and start commands:
 
 ```text
 Build: pip install -r requirements.txt && python manage.py collectstatic --noinput
-Start: python manage.py migrate --noinput && python manage.py seed_projects && python manage.py ensure_admin && gunicorn config.wsgi:application
+Start: python manage.py migrate --noinput && python manage.py seed_projects && python manage.py seed_enquiries && python manage.py seed_quote_requests && python manage.py ensure_admin && gunicorn config.wsgi:application
 ```
 
 WhiteNoise serves the collected static assets. Set `DATABASE_URL`, `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `ADMIN_USERNAME`, and `ADMIN_INITIAL_PASSWORD` in Render's environment settings. The start command applies migrations, adds missing illustrative projects, and creates the initial superuser when absent. It never resets an existing admin password. `ADMIN_EMAIL` is optional.

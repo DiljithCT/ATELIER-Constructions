@@ -54,7 +54,7 @@ Run the migrations and start the development server:
 .venv\Scripts\python.exe manage.py runserver
 ```
 
-The custom development server applies migrations and seeds missing concept projects and sample enquiries automatically. Open the site at `http://127.0.0.1:8000/`.
+The custom development server applies migrations and seeds missing concept projects, contact enquiries, and quote requests automatically. Open the site at `http://127.0.0.1:8000/`.
 
 ## Local admin access
 
@@ -88,19 +88,31 @@ The seed files are:
 
 - `website/seeds/projects.json`
 - `website/seeds/enquiries.json`
+- `website/seeds/quote_requests.json`
 
 To seed manually:
 
 ```powershell
 .venv\Scripts\python.exe manage.py seed_projects
 .venv\Scripts\python.exe manage.py seed_enquiries
+.venv\Scripts\python.exe manage.py seed_quote_requests
 ```
 
-Seeding uses unique keys and does not overwrite existing admin edits.
+Seeding does not overwrite existing admin edits. Seeded submissions are clearly marked as demonstration data.
 
-## Render deployment
+## Deployment with Neon and Render
 
-Connect the GitHub repository to a Render Web Service and use the `main` branch.
+Use Neon for the hosted PostgreSQL database and Render for the Django backend Web Service. Create the Neon project first, then connect the GitHub repository to Render and deploy the `main` branch.
+
+### 1. Create the Neon database
+
+1. Create a project in the [Neon Console](https://console.neon.tech/).
+2. Copy the pooled PostgreSQL connection string from the **Connect** dialog.
+3. Keep the connection string private. It should contain `sslmode=require` and must not be committed to the repository.
+
+### 2. Create the Render backend service
+
+Create a Render **Web Service** connected to this repository. Use the `main` branch and Python runtime.
 
 Build command:
 
@@ -111,7 +123,7 @@ pip install -r requirements.txt && python manage.py collectstatic --noinput
 Start command:
 
 ```text
-python manage.py migrate --noinput && python manage.py seed_projects && python manage.py ensure_admin && gunicorn config.wsgi:application
+python manage.py migrate --noinput && python manage.py seed_projects && python manage.py seed_enquiries && python manage.py seed_quote_requests && python manage.py ensure_admin && gunicorn config.wsgi:application
 ```
 
 Set these Render environment variables:
@@ -120,13 +132,13 @@ Set these Render environment variables:
 DEBUG=False
 SECRET_KEY=<fresh Django secret key>
 ALLOWED_HOSTS=atelier-constructions.onrender.com
-DATABASE_URL=<Neon PostgreSQL connection string>
+DATABASE_URL=<Neon PostgreSQL connection string with sslmode=require>
 ADMIN_USERNAME=<admin username>
 ADMIN_EMAIL=<admin email, optional>
 ADMIN_INITIAL_PASSWORD=<strong initial password>
 ```
 
-The `DATABASE_URL` value belongs in Render’s environment settings and must not be committed to GitHub. Neon credentials should be rotated if they have been exposed. After deployment, check `https://atelier-constructions.onrender.com/health/`.
+The start command applies migrations, adds demonstration records when they are missing, creates the initial administrator when needed, and starts the Django backend with Gunicorn. Set `DATABASE_URL` in Render's environment settings, not in GitHub. Set `ALLOWED_HOSTS` to the Render hostname and add any custom domain when it is configured. After deployment, check `https://atelier-constructions.onrender.com/health/` and open `/admin/` to confirm the administrator and seeded records are available.
 
 ## Verification commands
 
@@ -154,16 +166,15 @@ assets/css/              Shared design tokens, layout, components, and page styl
 assets/js/               Navigation, theme, form, project, and enquiry interactions
 docs/                    Testing, submission, screenshots, AI notes, and architecture notes
 requirements.txt         Pinned runtime dependencies
-AGENTS.md                Project instructions for future Codex work
+AGENTS.md                Project instructions for future work
 ```
 
 ## Skills and tools used
 
-- Codex assisted with Django implementation, frontend integration, validation, documentation, and code review.
 - OpenSpec was used for lightweight specification and change organisation. Its project files are in `.agents/skills/` and `openspec/`.
 - Ponytail was used to review implementation simplicity, reuse, and unnecessary complexity.
 - Playwright is used by the optional browser verification script for responsive screenshots and interaction checks.
-- No visitor-facing AI feature is currently implemented. AI assistance was used during development and is documented in `docs/ai-tools.md`.
+- No visitor-facing AI feature is currently implemented.
 
 ## Documentation
 
