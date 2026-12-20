@@ -1,0 +1,35 @@
+[
+  {
+    "seed_key": "sample-home-build",
+    "name": "Sample Homeowner",
+    "email": "homeowner@example.com",
+    "subject": "[Sample] New home consultation",
+    "message": "Demonstration enquiry only. I would like to discuss the planning process for a new home and the information needed for an initial consultation.",
+    "reviewed": false
+  },
+  {
+    "seed_key": "sample-renovation",
+    "name": "Sample Renovation Client",
+    "email": "renovation@example.com",
+    "subject": "[Sample] Kitchen and living room renovation",
+    "message": "Demonstration enquiry only. Please outline the first steps for reviewing an existing kitchen and living room renovation.",
+    "reviewed": false
+  },
+  {
+    "seed_key": "sample-commercial",
+    "name": "Sample Business Owner",
+    "email": "business@example.com",
+    "subject": "[Sample] Small office fit-out",
+    "message": "Demonstration enquiry only. I am exploring a small office fit-out and would like to understand your scope and coordination process.",
+    "reviewed": true
+  },
+  {
+    "seed_key": "sample-site-visit",
+    "name": "Sample Property Owner",
+    "email": "property@example.com",
+    "subject": "[Sample] Site visit availability",
+    "message": "Demonstration enquiry only. What details should I prepare before requesting an initial site visit?",
+    "reviewed": false
+  }
+]
+
