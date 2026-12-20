@@ -16,6 +16,10 @@ Selected above-the-fold captures from the completed website:
 
 ![ATELIER CONSTRUCT admin dashboard](docs/screenshots/readme-admin.png)
 
+### Admin projects list
+
+![ATELIER CONSTRUCT admin projects list](docs/screenshots/readme-admin-projects.png)
+
 See the [complete screenshot gallery](docs/screenshots/README.md) for desktop, tablet, and mobile captures of every page type.
 
 ## Technology
