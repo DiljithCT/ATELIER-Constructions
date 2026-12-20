@@ -1,0 +1,262 @@
+/* Load the selected typefaces; the declared fallbacks keep text usable offline. */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap');
+
+@import url('./layout.css');
+@import url('./components.css');
+@import url('./pages.css');
+
+:root {
+  color-scheme: light;
+
+  /* Brand palette */
+  --color-ivory: #f5f1e9;
+  --color-paper: #fbf9f5;
+  --color-stone: #e9e3d9;
+  --color-rule: #d5cec2;
+  --color-charcoal: #252623;
+  --color-deep-charcoal: #111111;
+  --color-soft-black: #1c1c1a;
+  --color-soft-white: #edeae3;
+  --color-muted: #68675f;
+  --color-bronze: #80664a;
+  --color-bronze-hover: #66513c;
+  --color-inverse: #f5f1e9;
+  --color-focus: #9a7048;
+  --color-feature-background: var(--color-charcoal);
+  --color-footer-background: var(--color-charcoal);
+  --color-primary-button-background: var(--color-charcoal);
+  --color-primary-button-text: var(--color-inverse);
+  --color-light-button-background: var(--color-inverse);
+  --color-light-button-text: var(--color-charcoal);
+  --color-input-border: #bdb6aa;
+  --color-form-error: #8a3a30;
+  --color-body-muted: #55554f;
+  --color-skip-background: var(--color-charcoal);
+
+  /* Typography */
+  --font-heading: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', Arial, sans-serif;
+  --text-display: clamp(3.5rem, 7vw, 6.5rem);
+  --text-h1: clamp(3rem, 5vw, 5rem);
+  --text-h2: clamp(2.25rem, 3.5vw, 3.5rem);
+  --text-h3: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-h4: clamp(1.25rem, 1.7vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.5rem);
+  --text-body: 1rem;
+  --text-small: 0.8125rem;
+
+  /* Spacing: 4px base scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Layout and motion */
+  --container-width: 75rem;
+  --container-wide: 90rem;
+  --container-reading: 46rem;
+  --page-gutter: clamp(1.25rem, 4.45vw, 4rem);
+  --grid-gap: 1.5rem;
+  --radius-small: 2px;
+  --transition-fast: 180ms ease;
+  --transition-standard: 240ms ease;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ivory: #171715;
+  --color-paper: #22221f;
+  --color-stone: #292823;
+  --color-rule: #48443c;
+  --color-charcoal: #f5f1e9;
+  --color-deep-charcoal: #171715;
+  --color-soft-black: #22221f;
+  --color-soft-white: #f5f1e9;
+  --color-muted: #b8b2a7;
+  --color-bronze: #b69a76;
+  --color-bronze-hover: #d0b995;
+  --color-inverse: #f5f1e9;
+  --color-focus: #d0b995;
+  --color-feature-background: #22221f;
+  --color-footer-background: #22221f;
+  --color-primary-button-background: #b69a76;
+  --color-primary-button-text: #171715;
+  --color-light-button-background: #f5f1e9;
+  --color-light-button-text: #171715;
+  --color-input-border: #625b50;
+  --color-form-error: #ff9d91;
+  --color-body-muted: #b8b2a7;
+  --color-skip-background: #b69a76;
+}
+
+/* Keep responsive token overrides after imported stylesheets and base tokens. */
+@media (max-width: 1279px) {
+  :root {
+    --container-wide: 80rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --grid-gap: 1.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-gap: 1rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-ivory);
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition-standard), color var(--transition-standard);
+}
+
+.site-header,
+.site-footer,
+main > section,
+.theme-toggle,
+input,
+select,
+textarea {
+  transition: color var(--transition-standard), background-color var(--transition-standard), border-color var(--transition-standard);
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--color-bronze);
+  color: var(--color-inverse);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+h1,
+.type-display {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.type-display {
+  font-size: var(--text-display);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h4 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+p {
+  max-width: 72ch;
+}
+
+small,
+.text-small {
+  font-size: var(--text-small);
+}
+
+.text-lead {
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}

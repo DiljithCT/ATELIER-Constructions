@@ -1,0 +1,308 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f1e9">
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          theme = localStorage.getItem('atelier-construct-theme') === 'dark' ? 'dark' : 'light';
+        } catch {
+          // Keep the default light theme when storage is unavailable.
+        }
+        if (theme === 'dark') document.documentElement.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#171715' : '#f5f1e9';
+      })();
+    </script>
+    <meta name="description" content="ATELIER CONSTRUCT — a considered approach to construction, architecture, and the spaces we inhabit.">
+    <title>ATELIER CONSTRUCT — Built with intention</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/navigation.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="site-intro" aria-hidden="true" hidden>
+      <div class="site-intro__wordmark">
+        <span class="site-intro__atelier">ATELIER</span>
+        <span class="site-intro__construct">CONSTRUCT</span>
+      </div>
+    </div>
+
+    <header class="site-header" id="top">
+      <div class="site-header__inner">
+        <a class="site-brand" href="#top" aria-label="ATELIER CONSTRUCT home">ATELIER <span>CONSTRUCT</span></a>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+          </svg>
+        </button>
+
+        <button
+          class="site-header__menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
+          <ul class="primary-navigation__list">
+            <li><a class="primary-navigation__link" href="{% url 'about' %}">Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}">Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}">Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+          </ul>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}">Enquire</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="home-hero" aria-labelledby="hero-title">
+        <img
+          class="home-hero__image"
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2400&amp;q=85"
+          alt="Illustrative architectural photograph of a sculptural contemporary home."
+          fetchpriority="high"
+        >
+        <div class="home-hero__veil" aria-hidden="true"></div>
+        <div class="home-hero__content container--wide">
+          <p class="eyebrow home-hero__eyebrow"><span></span> ATELIER CONSTRUCT · Architecture &amp; building</p>
+          <h1 id="hero-title">A quieter kind<br>of <em>construction.</em></h1>
+          <div class="home-hero__bottom">
+            <p class="home-hero__intro">Spaces shaped with care, purpose, and a lasting sense of place.</p>
+            <a class="hero-link" href="#contact">
+              <span>Discuss a project</span>
+              <span class="hero-link__arrow" aria-hidden="true">↘</span>
+            </a>
+          </div>
+        </div>
+        <p class="home-hero__caption">Concept imagery</p>
+      </section>
+
+      <div class="home-ticker" role="region" aria-label="Construction and design services">
+        <div class="home-ticker__track">
+          <ul class="home-ticker__list">
+            <li>Residential construction</li>
+            <li>Commercial projects</li>
+            <li>Renovation</li>
+            <li>Architectural design</li>
+            <li>Project coordination</li>
+            <li>Interior spaces</li>
+          </ul>
+          <ul class="home-ticker__list" aria-hidden="true">
+            <li>Residential construction</li>
+            <li>Commercial projects</li>
+            <li>Renovation</li>
+            <li>Architectural design</li>
+            <li>Project coordination</li>
+            <li>Interior spaces</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="studio-section section" id="studio" aria-labelledby="studio-title">
+        <div class="container studio-section__grid">
+          <div class="studio-section__index">
+            <p class="eyebrow"><span>01</span> The studio</p>
+            <span class="studio-section__rule" aria-hidden="true"></span>
+          </div>
+          <div class="studio-section__copy">
+            <p class="section-kicker">Built with intention</p>
+            <h2 id="studio-title">Good spaces begin with <em>good questions.</em></h2>
+            <div class="studio-section__details">
+              <p>ATELIER CONSTRUCT is a construction company. We believe thoughtful building starts with a clear brief, careful coordination, and respect for the details that make a place feel considered.</p>
+              <p class="editorial-note">Company profile and project information on this page are being prepared for verification.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects-section section" id="projects" aria-labelledby="projects-title">
+        <div class="container--wide">
+          <div class="section-heading projects-section__heading">
+            <div>
+              <p class="section-kicker">02 / A selection</p>
+              <h2 id="projects-title">Spaces in <em>progress.</em></h2>
+            </div>
+            <p class="section-heading__aside">Explore selected projects and architectural studies.</p>
+          </div>
+
+          <div class="projects-grid">
+            {% for item in projects %}
+            <article class="project-card {% cycle 'project-card--large' 'project-card--offset' 'project-card--third' %}">
+              <a href="{{ item.get_absolute_url }}">
+                <div class="project-card__image-wrap">
+                  {% if item.display_image %}<img class="project-card__image" src="{{ item.display_image }}" alt="{{ item.image_alt }}">{% endif %}
+                  {% if item.is_concept %}<span class="project-card__image-note">Concept study</span>{% endif %}
+                </div>
+                <div class="project-card__caption"><div><p class="eyebrow">{{ item.category }}</p><h3>{{ item.title }}</h3></div><span class="project-card__index">{{ forloop.counter|stringformat:'02d' }}</span></div>
+              </a>
+            </article>
+            {% empty %}<p>Projects will be added soon.</p>{% endfor %}
+          </div>
+          <p class="projects-section__disclaimer">Projects labelled as concept studies are fictional assessment material.</p>
+        </div>
+      </section>
+
+      <section class="services-section section" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-heading services-section__heading">
+            <div>
+              <p class="section-kicker">03 / What we do</p>
+              <h2 id="services-title">A considered way <em>to build.</em></h2>
+            </div>
+            <p class="section-heading__aside">An illustrative view of the work this fictional studio is designed to support.</p>
+          </div>
+
+          <div class="services-list">
+            <article class="service-row">
+              <span class="service-row__number">01</span>
+              <h3>Residential construction</h3>
+              <p>From a clear brief to a considered build</p>
+              <span class="service-row__mark" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-row">
+              <span class="service-row__number">02</span>
+              <h3>Renovation &amp; adaptation</h3>
+              <p>Renewing spaces around the way they are used</p>
+              <span class="service-row__mark" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-row">
+              <span class="service-row__number">03</span>
+              <h3>Project coordination</h3>
+              <p>Keeping decisions and work stages connected</p>
+              <span class="service-row__mark" aria-hidden="true">↗</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="approach-section section" id="approach" aria-labelledby="approach-title">
+        <div class="container approach-section__layout">
+          <div class="approach-section__intro">
+            <p class="section-kicker">04 / The approach</p>
+            <h2 id="approach-title">Make room for <em>the right details.</em></h2>
+            <p class="approach-section__note">A conceptual framework for this fictional assessment company.</p>
+          </div>
+          <ol class="process-list">
+            <li class="process-step">
+              <span class="process-step__number">01</span>
+              <div>
+                <h3>Understand</h3>
+                <p>Begin with the brief, the site, and the priorities that will shape the work.</p>
+              </div>
+              <span class="process-step__line" aria-hidden="true"></span>
+            </li>
+            <li class="process-step">
+              <span class="process-step__number">02</span>
+              <div>
+                <h3>Coordinate</h3>
+                <p>Bring the people, decisions, and details into a shared plan.</p>
+              </div>
+              <span class="process-step__line" aria-hidden="true"></span>
+            </li>
+            <li class="process-step">
+              <span class="process-step__number">03</span>
+              <div>
+                <h3>Construct</h3>
+                <p>Carry the agreed intent through the work, with care at every stage.</p>
+              </div>
+              <span class="process-step__line" aria-hidden="true"></span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="facts-section" aria-labelledby="facts-title">
+        <div class="container facts-section__inner">
+          <div class="facts-section__heading">
+            <p class="section-kicker">05 / At a glance</p>
+            <h2 id="facts-title">A few principles, <em>well held.</em></h2>
+            <p>Three principles guide the assessment concept: clarity, coordination and care.</p>
+          </div>
+          <dl class="facts-grid">
+            <div class="fact-item">
+              <dt>Clarity</dt>
+              <dd>01</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Coordination</dt>
+              <dd>02</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Care</dt>
+              <dd>03</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="contact-section section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-section__image-wrap" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="contact-section__overlay" aria-hidden="true"></div>
+        <div class="container contact-section__content">
+          <p class="eyebrow"><span>06</span> Start with a conversation</p>
+          <h2 id="contact-title">Have a place<br>in <em>mind?</em></h2>
+          <p class="contact-section__copy">Tell us a little about the space you are imagining and the work you have in mind.</p>
+          <a class="button button--light" href="{% url 'request_quote' %}">Start an enquiry <span aria-hidden="true">↘</span></a>
+          <p class="contact-section__note" id="contact-note">Assessment site. Submissions are stored for review. Use sample details only.</p>
+        </div>
+        <p class="contact-section__image-note">Architectural concept imagery</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container--wide">
+        <div class="site-footer__main">
+          <div class="site-footer__brand-block">
+            <a class="site-footer__brand" href="#top">ATELIER CONSTRUCT</a>
+            <p class="site-footer__statement">Architecture, made tangible.</p>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Explore</h2>
+            <ul class="footer-link-list">
+              <li><a href="#studio">Studio</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#approach">Approach</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Enquiries</h2>
+            <p class="site-footer__pending">This fictional assessment site does not publish real contact details.</p>
+            <a class="footer-back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>© <span id="current-year">2026</span> ATELIER CONSTRUCT</p>
+          <p>Fictional assessment company · concept imagery and project studies are illustrative.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="{% static 'js/enquiry-modal.js' %}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f1e9">
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          theme = localStorage.getItem('atelier-construct-theme') === 'dark' ? 'dark' : 'light';
+        } catch {
+          // Keep the default light theme when storage is unavailable.
+        }
+        if (theme === 'dark') document.documentElement.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#171715' : '#f5f1e9';
+      })();
+    </script>
+    <meta name="description" content="Learn about ATELIER CONSTRUCT and its proposed principles for a thoughtful construction process.">
+    <title>About | ATELIER CONSTRUCT</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/navigation.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="site-header__inner">
+        <a class="site-brand" href="{% url 'home' %}" aria-label="ATELIER CONSTRUCT home">ATELIER <span>CONSTRUCT</span></a>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+          </svg>
+        </button>
+
+        <button
+          class="site-header__menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
+          <ul class="primary-navigation__list">
+            <li><a class="primary-navigation__link" href="{% url 'about' %}" aria-current="page">Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}">Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}">Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+          </ul>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}">Enquire</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="container--wide about-hero__grid">
+          <div class="about-hero__copy">
+            <p class="section-kicker">ATELIER CONSTRUCT / About</p>
+            <h1 id="about-title">Building with <em>consideration.</em></h1>
+            <p class="about-hero__lead">A construction company focused on the care, clarity, and craft that shape a place.</p>
+            <p class="about-verification-note">An architectural point of view for this fictional assessment company.</p>
+          </div>
+          <figure class="about-hero__figure">
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+              alt="Illustrative photograph of a serene contemporary architectural interior."
+              fetchpriority="high"
+            >
+            <figcaption>Architectural concept imagery</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="about-introduction section" aria-labelledby="introduction-title">
+        <div class="container about-introduction__grid">
+          <div class="about-section-label">
+            <p class="eyebrow"><span>01</span> Who we are</p>
+            <span class="about-section-label__rule" aria-hidden="true"></span>
+          </div>
+          <div class="about-introduction__content">
+            <p class="section-kicker">A thoughtful practice</p>
+            <h2 id="introduction-title">Construction is where <em>ideas become places.</em></h2>
+            <div class="about-introduction__text">
+              <p>ATELIER CONSTRUCT is a fictional construction company created for an assessment. Its point of view begins with a clear brief, careful coordination and respect for the details that shape a place.</p>
+              <p>Every site and brief brings its own conditions. The ideas on this page describe a considered approach to the work rather than a record of completed company projects.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-philosophy" aria-labelledby="philosophy-title">
+        <div class="container about-philosophy__inner">
+          <p class="eyebrow"><span>02</span> A point of view</p>
+          <h2 id="philosophy-title">“The best building work begins by understanding what matters.”</h2>
+          <p class="about-philosophy__note">A guiding idea for this fictional assessment company.</p>
+        </div>
+      </section>
+
+      <section class="about-principles section" aria-labelledby="principles-title">
+        <div class="container">
+          <div class="section-heading about-principles__heading">
+            <div>
+              <p class="section-kicker">03 / A way of working</p>
+              <h2 id="principles-title">Thoughtful at <em>every scale.</em></h2>
+            </div>
+            <p class="section-heading__aside">A considered framework for the decisions that shape a place.</p>
+          </div>
+
+          <div class="about-principles__grid">
+            <article class="about-principle">
+              <p class="about-principle__number">01 / Clarity</p>
+              <h3>Begin with the brief.</h3>
+              <p>Understand the intended outcome, site conditions, and priorities before decisions gather momentum.</p>
+            </article>
+            <article class="about-principle">
+              <p class="about-principle__number">02 / Coordination</p>
+              <h3>Bring the details together.</h3>
+              <p>Keep design intent, practical requirements, and project decisions in conversation with one another.</p>
+            </article>
+            <article class="about-principle">
+              <p class="about-principle__number">03 / Care</p>
+              <h3>Respect the place.</h3>
+              <p>Consider how materials, workmanship, and context contribute to the experience of a finished space.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-process section" id="process" aria-labelledby="about-process-title">
+        <div class="container about-process__layout">
+          <div class="about-process__intro">
+            <p class="section-kicker">04 / From brief to build</p>
+            <h2 id="about-process-title">A clear path, <em>held with care.</em></h2>
+            <p class="about-verification-note">An illustrative process framework for the assessment concept.</p>
+          </div>
+          <ol class="about-process__list">
+            <li class="about-process__step">
+              <span>01</span>
+              <div>
+                <h3>Listen</h3>
+                <p>Establish the brief, the needs of the people using the space, and the questions to resolve.</p>
+              </div>
+            </li>
+            <li class="about-process__step">
+              <span>02</span>
+              <div>
+                <h3>Plan</h3>
+                <p>Set out the scope, sequence, and decisions required to move the work forward.</p>
+              </div>
+            </li>
+            <li class="about-process__step">
+              <span>03</span>
+              <div>
+                <h3>Build</h3>
+                <p>Coordinate the work on site and carry the agreed details into construction.</p>
+              </div>
+            </li>
+            <li class="about-process__step">
+              <span>04</span>
+              <div>
+                <h3>Review</h3>
+                <p>Walk through the completed work, address outstanding items, and document the handover.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="about-cta" aria-labelledby="about-cta-title">
+        <div class="container about-cta__inner">
+          <p class="eyebrow"><span>05</span> Continue the conversation</p>
+          <div class="about-cta__content">
+            <h2 id="about-cta-title">Have a project <em>in mind?</em></h2>
+            <p>Share a little about what you are planning. Verified enquiry details and the quote form are being prepared.</p>
+            <a class="button button--primary" href="{% url 'request_quote' %}">Request a quote <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container--wide">
+        <div class="site-footer__main">
+          <div class="site-footer__brand-block">
+            <a class="site-footer__brand" href="{% url 'home' %}">ATELIER CONSTRUCT</a>
+            <p class="site-footer__statement">Architecture, made tangible.</p>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Explore</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'about' %}" aria-current="page">About</a></li>
+              <li><a href="{% url 'services' %}">Services</a></li>
+              <li><a href="{% url 'projects' %}">Projects</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Enquiries</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+              <li><a href="{% url 'request_quote' %}">Request a quote</a></li>
+            </ul>
+            <a class="footer-back-to-top" href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; <span id="current-year">2026</span> ATELIER CONSTRUCT</p>
+          <p>Fictional assessment company · principles and process are illustrative.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="{% static 'js/enquiry-modal.js' %}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,217 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f1e9">
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          theme = localStorage.getItem('atelier-construct-theme') === 'dark' ? 'dark' : 'light';
+        } catch {
+          // Keep the default light theme when storage is unavailable.
+        }
+        if (theme === 'dark') document.documentElement.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#171715' : '#f5f1e9';
+      })();
+    </script>
+    <meta name="description" content="Contact the fictional ATELIER CONSTRUCT assessment studio about a residential or commercial project concept.">
+    <title>Contact | ATELIER CONSTRUCT</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/navigation.js' %}" defer></script>
+    <script src="{% static 'js/forms.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="site-header__inner">
+        <a class="site-brand" href="{% url 'home' %}" aria-label="ATELIER CONSTRUCT home">ATELIER <span>CONSTRUCT</span></a>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+          </svg>
+        </button>
+
+        <button
+          class="site-header__menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
+          <ul class="primary-navigation__list">
+            <li><a class="primary-navigation__link" href="{% url 'about' %}">Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}">Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}">Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+          </ul>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}">Enquire</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="contact-intro section" aria-labelledby="contact-title">
+        <div class="container--wide contact-intro__grid">
+          <div class="contact-intro__label">
+            <p class="section-kicker">ATELIER CONSTRUCT / Contact</p>
+            <p class="eyebrow"><span>01</span> Start a conversation</p>
+          </div>
+          <div class="contact-intro__copy">
+            <h1 id="contact-title">Tell us what you are <em>considering.</em></h1>
+            <p>Share a little about your project or ask a question. This fictional assessment site does not publish real contact channels.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-main" aria-label="Contact details and enquiry form">
+        <div class="container contact-main__grid">
+          <aside class="contact-details" aria-labelledby="contact-details-title">
+            <p class="section-kicker">02 / Contact details</p>
+            <h2 id="contact-details-title">Reach the <em>studio.</em></h2>
+            <p class="contact-details__notice">This fictional assessment concept does not publish real contact details.</p>
+
+            <dl class="contact-details__list">
+              <div>
+                <dt>Email</dt>
+                <dd>Not provided for this assessment</dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>Not provided for this assessment</dd>
+              </div>
+              <div>
+                <dt>Location / address</dt>
+                <dd>Not provided for this assessment</dd>
+              </div>
+            </dl>
+
+            <div class="contact-location-note">
+              <p class="contact-location-note__label">Location</p>
+              <p>Map and service-area details will be added when the verified studio address is available.</p>
+            </div>
+
+            <a class="contact-quote-link" href="{% url 'request_quote' %}">Have a defined scope? <span>Request a quote &#8599;</span></a>
+          </aside>
+
+          <div class="contact-form-panel">
+            <div class="contact-form-panel__heading">
+              <p class="section-kicker">03 / Enquiry form</p>
+              <h2>Send a <em>note.</em></h2>
+              <p>Assessment site. Submissions are stored for review. Use sample details only.</p>
+            </div>
+
+            <form class="contact-form" id="contact-form" action="#contact-form" method="post" novalidate>
+            {% csrf_token %}
+            {% if form.errors %}
+              <p role="alert">{% if form.non_field_errors %}{{ form.non_field_errors|join:" " }}{% else %}Please correct the highlighted fields.{% endif %}</p>
+            {% endif %}
+            {% for message in messages %}
+              {% if message.extra_tags == "contact-form" %}<p role="status">{{ message }}</p>{% endif %}
+            {% endfor %}
+              <div class="contact-form__grid">
+                <div class="form-field">
+                  <label for="contact-name">Full name <span aria-hidden="true">*</span></label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="contact-name-error" aria-invalid="{{ form.name.errors|yesno:'true,false' }}" value="{{ form.name.value|default_if_none:'' }}">
+                  <p class="form-field__error" id="contact-name-error" aria-live="polite">{{ form.name.errors|join:" " }}</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">Email address <span aria-hidden="true">*</span></label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="contact-email-error" aria-invalid="{{ form.email.errors|yesno:'true,false' }}" value="{{ form.email.value|default_if_none:'' }}">
+                  <p class="form-field__error" id="contact-email-error" aria-live="polite">{{ form.email.errors|join:" " }}</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-phone">Phone number <span class="form-field__optional">Optional</span></label>
+                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" title="Enter at least seven digits, with an optional leading +." aria-describedby="contact-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" value="{{ form.phone.value|default_if_none:'' }}">
+                  <p class="form-field__error" id="contact-phone-error" aria-live="polite">{{ form.phone.errors|join:" " }}</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+                  <input id="contact-subject" name="subject" type="text" maxlength="120" required aria-describedby="contact-subject-error" aria-invalid="{{ form.subject.errors|yesno:'true,false' }}" value="{{ form.subject.value|default_if_none:'' }}">
+                  <p class="form-field__error" id="contact-subject-error" aria-live="polite">{{ form.subject.errors|join:" " }}</p>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+                  <textarea id="contact-message" name="message" rows="6" maxlength="3000" required aria-describedby="contact-message-error" aria-invalid="{{ form.message.errors|yesno:'true,false' }}">{{ form.message.value|default_if_none:'' }}</textarea>
+                  <p class="form-field__error" id="contact-message-error" aria-live="polite">{{ form.message.errors|join:" " }}</p>
+                </div>
+              </div>
+
+              <p class="contact-form__privacy">Assessment site. Submissions are stored for review. Use sample details only.</p>
+              <div class="contact-form__actions">
+                <button class="button button--primary" type="submit">Submit enquiry <span aria-hidden="true">&#8599;</span></button>
+                <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-cta" aria-labelledby="contact-cta-title">
+        <div class="container contact-cta__inner">
+          <p class="eyebrow"><span>04</span> Ready to define the scope?</p>
+          <div class="contact-cta__content">
+            <h2 id="contact-cta-title">Let us begin with <em>your brief.</em></h2>
+            <p>Use the quote request page when you are ready to share project requirements.</p>
+            <a class="button button--primary" href="{% url 'request_quote' %}">Request a quote <span aria-hidden="true">&#8599;</span></a>
+            <p class="contact-cta__note">Assessment site. Submissions are stored for review. Use sample details only.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container--wide">
+        <div class="site-footer__main">
+          <div class="site-footer__brand-block">
+            <a class="site-footer__brand" href="{% url 'home' %}">ATELIER CONSTRUCT</a>
+            <p class="site-footer__statement">Architecture, made tangible.</p>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Explore</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'about' %}">About</a></li>
+              <li><a href="{% url 'services' %}">Services</a></li>
+              <li><a href="{% url 'projects' %}">Projects</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Enquiries</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'contact' %}" aria-current="page">Contact</a></li>
+              <li><a href="{% url 'request_quote' %}">Request a quote</a></li>
+            </ul>
+            <a class="footer-back-to-top" href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; <span id="current-year">2026</span> ATELIER CONSTRUCT</p>
+          <p>Assessment site. Submissions are stored for review. Use sample details only.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="{% static 'js/enquiry-modal.js' %}" defer></script>
+  </body>
+</html>

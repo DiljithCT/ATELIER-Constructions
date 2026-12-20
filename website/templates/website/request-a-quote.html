@@ -1,0 +1,238 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f1e9">
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          theme = localStorage.getItem('atelier-construct-theme') === 'dark' ? 'dark' : 'light';
+        } catch {
+          // Keep the default light theme when storage is unavailable.
+        }
+        if (theme === 'dark') document.documentElement.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#171715' : '#f5f1e9';
+      })();
+    </script>
+    <meta name="description" content="Prepare a project quote request for ATELIER CONSTRUCT.">
+    <title>Request a Quote | ATELIER CONSTRUCT</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/navigation.js' %}" defer></script>
+    <script src="{% static 'js/forms.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="site-header__inner">
+        <a class="site-brand" href="{% url 'home' %}" aria-label="ATELIER CONSTRUCT home">ATELIER <span>CONSTRUCT</span></a>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+          </svg>
+        </button>
+
+        <button
+          class="site-header__menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <nav class="primary-navigation" id="site-navigation" aria-label="Main navigation" data-open="false">
+          <ul class="primary-navigation__list">
+            <li><a class="primary-navigation__link" href="{% url 'about' %}">Studio</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'projects' %}">Projects</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'services' %}">Services</a></li>
+            <li><a class="primary-navigation__link" href="{% url 'about' %}#process">Approach</a></li>
+          </ul>
+          <a class="button button--secondary primary-navigation__cta" href="{% url 'request_quote' %}" aria-current="page">Enquire</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="quote-intro section" aria-labelledby="quote-title">
+        <div class="container--wide quote-intro__grid">
+          <div class="quote-intro__label">
+            <p class="section-kicker">ATELIER CONSTRUCT / Enquiries</p>
+            <p class="eyebrow"><span>01</span> Request a quote</p>
+          </div>
+          <div class="quote-intro__copy">
+            <h1 id="quote-title">Begin with the <em>brief.</em></h1>
+            <p>Share the project basics that are already clear to you. Project type, location, timing, and a short description help frame a quote request for a future conversation.</p>
+            <p class="quote-intro__notice">Assessment site. Submissions are stored for review. Use sample details only.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-main" aria-label="Quote request form and preparation notes">
+        <div class="container quote-main__grid">
+          <aside class="quote-guide" aria-labelledby="quote-guide-title">
+            <p class="section-kicker">02 / Before you begin</p>
+            <h2 id="quote-guide-title">A few useful <em>details.</em></h2>
+            <p>Share only what you know. You can leave the budget and start date open if they are not yet decided.</p>
+            <ol class="quote-guide__list">
+              <li><span>01</span><p>Where the work is being considered.</p></li>
+              <li><span>02</span><p>The type of project and the work you have in mind.</p></li>
+              <li><span>03</span><p>Any timing or budget range you are comfortable sharing.</p></li>
+            </ol>
+            <p class="quote-guide__note">These notes explain the form fields only; they do not describe a confirmed company review process.</p>
+            <a class="quote-contact-link" href="{% url 'contact' %}">Have a general question? <span>Return to Contact &#8599;</span></a>
+          </aside>
+
+          <div class="quote-form-panel contact-form-panel">
+            <div class="quote-form-panel__heading">
+              <p class="section-kicker">03 / Project enquiry</p>
+              <h2>Tell us about <em>your project.</em></h2>
+              <p>Fields marked with an asterisk are required. Budget and expected start date are optional.</p>
+            </div>
+
+            <form
+              class="quote-form"
+              id="quote-form"
+              action="#quote-form"
+              method="post"
+              novalidate
+            >
+            {% csrf_token %}
+            {% if form.errors %}
+              <p role="alert">{% if form.non_field_errors %}{{ form.non_field_errors|join:" " }}{% else %}Please correct the highlighted fields.{% endif %}</p>
+            {% endif %}
+            {% for message in messages %}
+              {% if message.extra_tags == "quote-form" %}<p role="status">{{ message }}</p>{% endif %}
+            {% endfor %}
+              <fieldset class="quote-form__fieldset">
+                <legend>About you</legend>
+                <div class="quote-form__grid">
+                  <div class="form-field">
+                    <label for="quote-name">Full name <span aria-hidden="true">*</span></label>
+                    <input id="quote-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="quote-name-error" aria-invalid="{{ form.name.errors|yesno:'true,false' }}" data-required-error="Please enter your full name." value="{{ form.name.value|default_if_none:'' }}">
+                    <p class="form-field__error" id="quote-name-error" aria-live="polite">{{ form.name.errors|join:" " }}</p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="quote-email">Email address <span aria-hidden="true">*</span></label>
+                    <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="quote-email-error" aria-invalid="{{ form.email.errors|yesno:'true,false' }}" data-required-error="Please enter your email address." data-type-error="Enter a valid email address, for example name@example.com." value="{{ form.email.value|default_if_none:'' }}">
+                    <p class="form-field__error" id="quote-email-error" aria-live="polite">{{ form.email.errors|join:" " }}</p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="quote-phone">Phone number <span aria-hidden="true">*</span></label>
+                    <input id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" title="Enter at least seven digits, with an optional leading +." required aria-describedby="quote-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" data-required-error="Please enter your phone number." data-pattern-error="Enter at least seven digits, with an optional leading +." value="{{ form.phone.value|default_if_none:'' }}">
+                    <p class="form-field__error" id="quote-phone-error" aria-live="polite">{{ form.phone.errors|join:" " }}</p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="quote-form__fieldset">
+                <legend>About the project</legend>
+                <div class="quote-form__grid">
+                  <div class="form-field">
+                    <label for="quote-project-type">Project type <span aria-hidden="true">*</span></label>
+                    <select id="quote-project-type" name="project_type" required aria-describedby="quote-project-type-error" aria-invalid="{{ form.project_type.errors|yesno:'true,false' }}" data-required-error="Please select a project type.">
+                      <option value="" {% if form.project_type.value|default:'' == '' %}selected{% endif %} disabled>Select a project type</option>
+                      <option value="residential" {% if form.project_type.value|default:'' == 'residential' %}selected{% endif %}>Residential</option>
+                      <option value="commercial" {% if form.project_type.value|default:'' == 'commercial' %}selected{% endif %}>Commercial</option>
+                      <option value="renovation" {% if form.project_type.value|default:'' == 'renovation' %}selected{% endif %}>Renovation</option>
+                      <option value="other" {% if form.project_type.value|default:'' == 'other' %}selected{% endif %}>Other</option>
+                    </select>
+                    <p class="form-field__error" id="quote-project-type-error" aria-live="polite">{{ form.project_type.errors|join:" " }}</p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="quote-location">Project location <span aria-hidden="true">*</span></label>
+                    <input id="quote-location" name="project_location" type="text" autocomplete="off" maxlength="160" placeholder="Town / region / country" required aria-describedby="quote-location-error" aria-invalid="{{ form.project_location.errors|yesno:'true,false' }}" data-required-error="Please enter the project location." value="{{ form.project_location.value|default_if_none:'' }}">
+                    <p class="form-field__error" id="quote-location-error" aria-live="polite">{{ form.project_location.errors|join:" " }}</p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="quote-budget">Estimated budget <span class="form-field__optional">Optional</span></label>
+                    <select id="quote-budget" name="estimated_budget" aria-describedby="quote-budget-help quote-budget-error" aria-invalid="{{ form.estimated_budget.errors|yesno:'true,false' }}">
+                      <option value="" {% if form.estimated_budget.value|default:'' == '' %}selected{% endif %}>Not decided / prefer to discuss</option>
+                      <option value="under-10-lakh" {% if form.estimated_budget.value|default:'' == 'under-10-lakh' %}selected{% endif %}>Under INR 10 lakh</option>
+                      <option value="10-25-lakh" {% if form.estimated_budget.value|default:'' == '10-25-lakh' %}selected{% endif %}>INR 10-25 lakh</option>
+                      <option value="25-50-lakh" {% if form.estimated_budget.value|default:'' == '25-50-lakh' %}selected{% endif %}>INR 25-50 lakh</option>
+                      <option value="50-lakh-1-crore" {% if form.estimated_budget.value|default:'' == '50-lakh-1-crore' %}selected{% endif %}>INR 50 lakh-1 crore</option>
+                      <option value="above-1-crore" {% if form.estimated_budget.value|default:'' == 'above-1-crore' %}selected{% endif %}>Above INR 1 crore</option>
+                    </select>
+                    <p class="form-field__hint" id="quote-budget-help">Illustrative INR bands; confirm the quoting currency and ranges with the company.</p>
+                    <p class="form-field__error" id="quote-budget-error" aria-live="polite">{{ form.estimated_budget.errors|join:" " }}</p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="quote-start-date">Expected start date <span class="form-field__optional">Optional</span></label>
+                    <input id="quote-start-date" name="expected_start_date" type="date" aria-describedby="quote-start-date-error" aria-invalid="{{ form.expected_start_date.errors|yesno:'true,false' }}" value="{{ form.expected_start_date.value|default_if_none:'' }}">
+                    <p class="form-field__error" id="quote-start-date-error" aria-live="polite">{{ form.expected_start_date.errors|join:" " }}</p>
+                  </div>
+
+                  <div class="form-field form-field--full">
+                    <label for="quote-description">Project description <span aria-hidden="true">*</span></label>
+                    <textarea id="quote-description" name="project_description" rows="7" maxlength="3000" required aria-describedby="quote-description-error" aria-invalid="{{ form.project_description.errors|yesno:'true,false' }}" data-required-error="Please describe your project.">{{ form.project_description.value|default_if_none:'' }}</textarea>
+                    <p class="form-field__error" id="quote-description-error" aria-live="polite">{{ form.project_description.errors|join:" " }}</p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <p class="quote-form__privacy">Assessment site. Submissions are stored for review. Use sample details only.</p>
+
+              <div class="quote-form__actions">
+                <button class="button button--primary" type="submit">Submit quote request <span aria-hidden="true">&#8599;</span></button>
+                <p class="quote-form__status" id="quote-form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container--wide">
+        <div class="site-footer__main">
+          <div class="site-footer__brand-block">
+            <a class="site-footer__brand" href="{% url 'home' %}">ATELIER CONSTRUCT</a>
+            <p class="site-footer__statement">Architecture, made tangible.</p>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Explore</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'about' %}">About</a></li>
+              <li><a href="{% url 'services' %}">Services</a></li>
+              <li><a href="{% url 'projects' %}">Projects</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__heading">Enquiries</h2>
+            <ul class="footer-link-list">
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+              <li><a href="{% url 'request_quote' %}" aria-current="page">Request a quote</a></li>
+            </ul>
+            <a class="footer-back-to-top" href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; <span id="current-year">2026</span> ATELIER CONSTRUCT</p>
+          <p>Assessment site. Submissions are stored for review. Use sample details only.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="{% static 'js/enquiry-modal.js' %}" defer></script>
+  </body>
+</html>
