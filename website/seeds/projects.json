@@ -1,0 +1,46 @@
+[
+  {
+    "seed_key": "courtyard-house",
+    "title": "Courtyard House",
+    "category": "Residential / concept",
+    "description": "A residential concept study organized around a sheltered garden and a calm sequence of interior spaces.\n\nIts material palette and openings are imagined to bring daylight into the plan while maintaining privacy and a connection to the outdoors.",
+    "scope": "Spatial planning and material study",
+    "image_url": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=85",
+    "image_alt": "Illustrative architectural photograph of a contemporary courtyard home.",
+    "is_concept": true,
+    "published": true
+  },
+  {
+    "seed_key": "foundry-pavilion",
+    "title": "Foundry Pavilion",
+    "category": "Commercial / concept",
+    "description": "A public-facing pavilion study shaped by an open plan, a clear structural rhythm and durable materials.\n\nThe concept considers how a welcoming shared space can feel calm and legible while supporting different patterns of use.",
+    "scope": "Public space and material study",
+    "image_url": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2400&q=85",
+    "image_alt": "Illustrative architectural photograph of a modern pavilion facade.",
+    "is_concept": true,
+    "published": true
+  },
+  {
+    "seed_key": "stillwater-rooms",
+    "title": "Stillwater Rooms",
+    "category": "Renovation / concept",
+    "description": "An interior adaptation study focused on continuity, tactility and calm transitions between rooms.\n\nThe concept works with existing proportions and a restrained material palette to create a softer relationship between spaces.",
+    "scope": "Interior adaptation study",
+    "image_url": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2400&q=85",
+    "image_alt": "Illustrative photograph of a light-filled interior for an adaptation concept.",
+    "is_concept": true,
+    "published": true
+  },
+  {
+    "seed_key": "material-house",
+    "title": "Material House",
+    "category": "Residential / concept",
+    "description": "A home concept study balancing natural surfaces with a practical, clearly organized plan.\n\nMaterial, daylight and proportion are considered together to give each room a distinct character within a coherent whole.",
+    "scope": "Residential planning and material study",
+    "image_url": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=85",
+    "image_alt": "Illustrative photograph of a considered contemporary interior.",
+    "is_concept": true,
+    "published": true
+  }
+]
