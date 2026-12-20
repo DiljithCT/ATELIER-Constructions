@@ -2,10 +2,15 @@ from django.contrib import messages
 from django.db import DatabaseError
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_GET, require_http_methods
 
 from .forms import ContactForm, QuoteForm
 from .models import Project
+
+
+@require_GET
+def health(request):
+    return JsonResponse({'status': 'ok'})
 
 
 def home(request):

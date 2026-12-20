@@ -2,7 +2,7 @@
 
 ## Current stack
 
-Django handles routing, HTML templates, validation, database access and administration. SQLite provides local storage in db.sqlite3. HTML, shared CSS and vanilla JavaScript provide the interface. PostgreSQL is planned for deployment.
+Django handles routing, HTML templates, validation, database access and administration. SQLite provides local storage in db.sqlite3 when DATABASE_URL is not set. PostgreSQL is used when DATABASE_URL points to a PostgreSQL database. HTML, shared CSS and vanilla JavaScript provide the interface.
 
 Runtime dependencies are pinned in requirements.txt. Pillow supports project image fields and python-dotenv loads local configuration. Playwright is an optional verification dependency.
 
@@ -33,7 +33,7 @@ Project records contain title, category, optional location, description, optiona
 
 Django ModelForms keep validation aligned with model fields. Built-in administration provides editing and review without a separate management frontend. Submission fields are read only in admin except the reviewed flag. Shared submission handling avoids duplicating the save and redirect flow.
 
-SQLite makes local setup independent of a database server. The earlier MySQL configuration was removed. Existing MySQL records were left untouched and were not imported. A future PostgreSQL deployment requires its driver, environment-based connection settings, migrations and database-specific verification.
+SQLite makes local setup independent of a database server. Set DATABASE_URL to a PostgreSQL connection string for Neon or another PostgreSQL host. The earlier MySQL configuration was removed. Existing MySQL records were left untouched and were not imported. Apply migrations after configuring a PostgreSQL connection and verify database-specific behavior before deployment.
 
 Secrets are loaded from ignored .env. A fresh checkout requires its own secret key and admin account. The existing local admin credentials are not distributed in documentation.
 
