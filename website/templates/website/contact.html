@@ -141,7 +141,7 @@
 
                 <div class="form-field">
                   <label for="contact-phone">Phone number <span class="form-field__optional">Optional</span></label>
-                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" title="Enter at least seven digits, with an optional leading +." aria-describedby="contact-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" value="{{ form.phone.value|default_if_none:'' }}">
+                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" pattern="(?=(?:\D*\d){7})\+?[0-9 ().-]+" title="Enter at least seven digits, with an optional leading +." data-pattern-error="Enter at least seven digits, with an optional leading +." aria-describedby="contact-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" value="{{ form.phone.value|default_if_none:'' }}">
                   <p class="form-field__error" id="contact-phone-error" aria-live="polite">{{ form.phone.errors|join:" " }}</p>
                 </div>
 

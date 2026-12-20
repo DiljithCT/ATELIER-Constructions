@@ -1,0 +1,48 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div class="atelier-dashboard">
+  <div class="atelier-dashboard__intro">
+    <div>
+      <p class="atelier-kicker">ATELIER CONSTRUCT / Studio</p>
+      <h1>Good to see you, {{ user.get_short_name|default:user.username }}.</h1>
+      <p>Review the latest website activity and keep the project portfolio current.</p>
+    </div>
+    <a class="atelier-button" href="{% url 'admin:website_project_add' %}">Add project <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <section class="atelier-stat-grid" aria-label="Website statistics">
+    <a class="atelier-stat" href="{% url 'admin:website_project_changelist' %}"><span>Projects</span><strong>{{ dashboard_stats.projects }}</strong><small>All project records</small></a>
+    <a class="atelier-stat" href="{% url 'admin:website_project_changelist' %}?published__exact=1"><span>Published</span><strong>{{ dashboard_stats.published_projects }}</strong><small>Visible on the website</small></a>
+    <a class="atelier-stat" href="{% url 'admin:website_project_changelist' %}?published__exact=0"><span>Drafts</span><strong>{{ dashboard_stats.draft_projects }}</strong><small>Awaiting review</small></a>
+    <a class="atelier-stat" href="{% url 'admin:website_contactenquiry_changelist' %}"><span>Enquiries</span><strong>{{ dashboard_stats.contact_enquiries }}</strong><small>Total contact messages</small></a>
+    <a class="atelier-stat atelier-stat--accent" href="{% url 'admin:website_contactenquiry_changelist' %}?reviewed__exact=0"><span>Unread</span><strong>{{ dashboard_stats.new_enquiries }}</strong><small>Need a response</small></a>
+    <a class="atelier-stat" href="{% url 'admin:website_quoterequest_changelist' %}"><span>Quote requests</span><strong>{{ dashboard_stats.quote_requests }}</strong><small>Project enquiries</small></a>
+  </section>
+
+  <div class="atelier-dashboard__columns">
+    <section class="atelier-panel">
+      <div class="atelier-panel__heading"><div><p class="atelier-kicker">Manage</p><h2>Studio records</h2></div></div>
+      <div class="atelier-action-list">
+        <a href="{% url 'admin:website_project_changelist' %}"><span>Projects</span><small>Edit portfolio records and publication status</small><b aria-hidden="true">↗</b></a>
+        <a href="{% url 'admin:website_contactenquiry_changelist' %}"><span>Contact enquiries</span><small>Review questions and mark them reviewed</small><b aria-hidden="true">↗</b></a>
+        <a href="{% url 'admin:website_quoterequest_changelist' %}"><span>Quote requests</span><small>Review project details and budget ranges</small><b aria-hidden="true">↗</b></a>
+      </div>
+    </section>
+
+    <section class="atelier-panel">
+      <div class="atelier-panel__heading"><div><p class="atelier-kicker">Latest</p><h2>Recent enquiries</h2></div><a href="{% url 'admin:website_contactenquiry_changelist' %}">View all</a></div>
+      {% if recent_enquiries %}
+        <div class="atelier-recent-list">
+          {% for enquiry in recent_enquiries %}
+            <a href="{% url 'admin:website_contactenquiry_change' enquiry.pk %}"><span><b>{{ enquiry.name }}</b><small>{{ enquiry.subject }}</small></span><time datetime="{{ enquiry.created_at|date:'c' }}">{{ enquiry.created_at|date:'j M Y' }}</time></a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="atelier-empty">No enquiries have been submitted yet.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

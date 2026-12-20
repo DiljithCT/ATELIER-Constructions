@@ -121,7 +121,7 @@
 
                   <div class="form-field">
                     <label for="quote-phone">Phone number <span aria-hidden="true">*</span></label>
-                    <input id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" title="Enter at least seven digits, with an optional leading +." required aria-describedby="quote-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" data-required-error="Please enter your phone number." data-pattern-error="Enter at least seven digits, with an optional leading +." value="{{ form.phone.value|default_if_none:'' }}">
+                    <input id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" pattern="(?=(?:\D*\d){7})\+?[0-9 ().-]+" title="Enter at least seven digits, with an optional leading +." required aria-describedby="quote-phone-error" aria-invalid="{{ form.phone.errors|yesno:'true,false' }}" data-required-error="Please enter your phone number." data-pattern-error="Enter at least seven digits, with an optional leading +." value="{{ form.phone.value|default_if_none:'' }}">
                     <p class="form-field__error" id="quote-phone-error" aria-live="polite">{{ form.phone.errors|join:" " }}</p>
                   </div>
                 </div>

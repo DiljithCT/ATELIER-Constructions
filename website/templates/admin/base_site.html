@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | ATELIER CONSTRUCT{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  {% get_static_prefix as STATIC_PREFIX %}
+  <link rel="stylesheet" href="{{ STATIC_PREFIX }}css/admin.css">
+{% endblock %}
+
+{% block branding %}
+  <a href="{% url 'admin:index' %}" class="admin-brand">ATELIER <span>CONSTRUCT</span></a>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
